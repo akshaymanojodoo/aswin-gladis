@@ -228,7 +228,7 @@ textarea{min-height:96px;resize:vertical}
     <div><div class="caps" style="font-size:10.5px;letter-spacing:.2em;margin-bottom:6px">Attendance</div>
       <div class="seg"><label><input type="radio" name="attending" value="Yes" checked><span>Joyfully accept</span></label><label><input type="radio" name="attending" value="No"><span>Regretfully decline</span></label></div></div>
         <label>Number of guests<select name="guests"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select></label>
-    <label>A note (optional)<textarea name="note"></textarea></label>
+    <label>Phone (optional)<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20"></label>
     <button class="btn solid" type="submit" style="width:100%">Send reply</button>
     <p class="msg" id="rMsg" role="status"></p>
   </form>
@@ -293,7 +293,7 @@ const CONFIG={
   date:'2027-01-09T11:00:00+05:30',
   ceremonyTitle:'Aswin & Gladis · Engagement Ceremony', ceremonyPlace:"St. Joseph's Syro-Malabar Church, Edappuzha",
   map1:'https://maps.google.com/?q=St.+Joseph%27s+Syro-Malabar+Church+Edappuzha',
-  sheetUrl:'',     // Google Apps Script Web App URL (Code.gs). Empty = wishes kept on this device only
+  sheetUrl:'https://script.google.com/macros/s/AKfycbyrQBT1HSHVK0YelLxeWz8Dq6USa4olOR0SApVbXUMjWVkEXVGwhg5jz93Q2pzEc8UeRA/exec',     // Google Apps Script Web App URL (Code.gs). Empty = wishes kept on this device only
   music:'',        // e.g. 'assets/music.mp3'
   frames:{path:'assets/frames/f',count:250,ext:'webp'},
   butterflies:0,   // butterflies are in the film itself; set e.g. 7 to add drawn ones
@@ -421,12 +421,12 @@ $('#gPrev').addEventListener('click',()=>step(-1));$('#gNext').addEventListener(
 gal.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1);});
 
 /* ===== GOOGLE SHEET (Code.gs) ===== */
-const send=data=>CONFIG.sheetUrl?fetch(CONFIG.sheetUrl,{method:'POST',mode:'no-cors',body:new URLSearchParams(data)}):Promise.resolve();
+const send=data=>CONFIG.sheetUrl?fetch(CONFIG.sheetUrl,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)}):Promise.resolve();
 const store={get(){try{return JSON.parse(localStorage.getItem('wishes')||'[]')}catch(e){return[]}},add(w){try{const a=store.get();a.unshift(w);localStorage.setItem('wishes',JSON.stringify(a));}catch(e){}}};
 
 $('#rsvpForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target,el=f.elements,m=$('#rMsg');
   if(!el.name.value.trim()){m.textContent='Please add your name.';el.name.focus();return;}
-  const data={type:'rsvp',name:el.name.value.trim(),attending:el.attending.value,event:el.event.value,guests:el.guests.value,note:el.note.value.trim()};
+  const data={type:'rsvp',name:el.name.value.trim(),attending:el.attending.value,guests:el.guests.value,phone:el.phone.value.trim()};
   m.textContent='Sending…';send(data).then(()=>{m.textContent=data.attending==='Yes'?'Thank you! We can’t wait to celebrate with you.':'Thank you for letting us know. You will be in our prayers.';f.reset();}).catch(()=>m.textContent='Could not send, please try again.');});
 
 let wishes=[],shown=4;const list=$('#wishList'),more=$('#more');
