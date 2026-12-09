@@ -203,14 +203,13 @@ body.opened .h-a1{transition-delay:.7s}body.opened .h-a2{transition-delay:1s}bod
       <div class="tm">11:00 AM</div>
       <div class="nm">Wedding Ceremony &amp; The Holy Mass</div>
       <div class="vn">St. Joseph's Church, Edappuzha</div>
-      <div class="lk"><a id="cal1" href="#" target="_blank" rel="noopener">Add to calendar</a><a id="map1" href="#" target="_blank" rel="noopener">Directions</a></div>
     </div>
     <div class="pdiv"></div>
     <div class="pi">
       <div class="nm">Reception</div>
       <div class="vn">St. Joseph's Church Auditorium, Edappuzha</div>
-      <div class="lk"><a id="map2" href="#" target="_blank" rel="noopener">Directions</a></div>
     </div>
+    <div class="pi"><div class="lk" style="margin-top:28px"><a id="cal1" href="#" target="_blank" rel="noopener">Add to calendar</a><a id="map1" href="#" target="_blank" rel="noopener">Directions</a></div></div>
     <div class="pdot"></div>
   </div>
   <p class="welcome rv" style="text-align:center;font-size:20px;padding:0 10px">May the love that brings us together grow deeper with every season God gives us.</p>
@@ -320,7 +319,6 @@ const CONFIG={
   date:'2027-01-09T11:00:00+05:30',
   ceremonyTitle:'Aswin & Gladis · Wedding Ceremony & Holy Mass', ceremonyPlace:"St. Joseph's Church, Edappuzha",
   map1:'https://maps.google.com/?q=St.+Joseph%27s+Syro-Malabar+Church+Edappuzha',
-  map2:'https://maps.google.com/?q=St.+Joseph%27s+Church+Auditorium+Edappuzha',
   sheetUrl:'https://script.google.com/macros/s/AKfycbyrQBT1HSHVK0YelLxeWz8Dq6USa4olOR0SApVbXUMjWVkEXVGwhg5jz93Q2pzEc8UeRA/exec',     // Google Apps Script Web App URL (Code.gs). Empty = wishes kept on this device only
   music:'',        // e.g. 'assets/music.mp3'
   frames:{path:'assets/frames/f',count:250,ext:'webp'},
@@ -439,7 +437,7 @@ cd();setInterval(cd,1000);
 /* ===== CALENDAR & MAPS ===== */
 const gcal=(title,start,end,place)=>{const f=d=>new Date(d).toISOString().replace(/[-:]|\.\d{3}/g,'');return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&dates='+f(start)+'/'+f(end)+'&location='+encodeURIComponent(place);};
 $('#cal1').href=gcal(CONFIG.ceremonyTitle,CONFIG.date,new Date(T+2*3600e3),CONFIG.ceremonyPlace);
-$('#map1').href=CONFIG.map1;$('#map2').href=CONFIG.map2;
+$('#map1').href=CONFIG.map1;
 
 /* ===== GALLERY ===== */
 const gal=$('#gal');
