@@ -335,7 +335,7 @@ const CONFIG={
   map1:'https://maps.google.com/?q=St.+Joseph%27s+Syro-Malabar+Church+Edappuzha',
   sheetUrl:'https://script.google.com/macros/s/AKfycbyrQBT1HSHVK0YelLxeWz8Dq6USa4olOR0SApVbXUMjWVkEXVGwhg5jz93Q2pzEc8UeRA/exec',     // Google Apps Script Web App URL (Code.gs). Empty = wishes kept on this device only
   music:'assets/music.mp3?v=2',        // e.g. 'assets/music.mp3'
-  frames:{path:'assets/frames/f',count:250,ext:'webp'},
+  frames:{path:'assets/frames/f',count:379,ext:'webp'},
   butterflies:0,   // butterflies are in the film itself; set e.g. 7 to add drawn ones
   photos:[{src:'',cap:'Where it all began'},{src:'',cap:'Our first trip together'},{src:'',cap:'The question, and a yes'},{src:'',cap:'Family blessings'},{src:'',cap:'Forever starts now'}]
 };
@@ -358,7 +358,7 @@ const src=i=>CONFIG.frames.path+String(i+1).padStart(3,'0')+'.'+CONFIG.frames.ex
 function loadOrder(){const seen=new Uint8Array(N),out=[0,N-1];seen[0]=seen[N-1]=1;
   for(let st=64;st>=1;st>>=1)for(let i=0;i<N;i+=st)if(!seen[i]){seen[i]=1;out.push(i);}return out;}
 const queue=loadOrder();let active=0;const READY_AT=34;
-function pump(){while(active<6&&queue.length){const i=queue.shift();active++;const img=new Image();img.src=src(i);
+function pump(){while(active<8&&queue.length){const i=queue.shift();active++;const img=new Image();img.src=src(i);
   const done=()=>{frames[i]=img;loaded[i]=1;nLoaded++;active--;onProgress();drawnAt=-1;kick();pump();};
   (img.decode?img.decode():new Promise((r,j)=>{img.onload=r;img.onerror=j;})).then(done,()=>{active--;pump();});}}
 const below=i=>{for(let k=i;k>=0;k--)if(loaded[k])return k;return -1};
