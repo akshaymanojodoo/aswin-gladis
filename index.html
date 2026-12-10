@@ -392,8 +392,8 @@ sizeCanvas();pump();
 
 /* ===== LANDING ===== */
 const prep=$('#prep');
-function onProgress(){const p=Math.min(100,Math.round(nLoaded/READY_AT*100));prep.textContent=p<100?`Preparing · ${p}%`:'Ready';}
-setTimeout(()=>{if(nLoaded<READY_AT)prep.textContent='Ready';},6000); /* never hold a guest at the gate */
+function onProgress(){const p=Math.min(100,Math.round(nLoaded/READY_AT*100));prep.textContent=p<100?`Preparing · ${p}%`:'Tap to open';}
+setTimeout(()=>{if(nLoaded<READY_AT)prep.textContent='Tap to open';},6000); /* never hold a guest at the gate */
 const audio=CONFIG.music?new Audio(CONFIG.music):null,mus=$('#mus');
 if(audio){audio.loop=true;mus.classList.add('has');}
 function play(on){if(!audio)return;if(on)audio.play().then(()=>mus.classList.add('playing')).catch(()=>{});else{audio.pause();mus.classList.remove('playing');}}
