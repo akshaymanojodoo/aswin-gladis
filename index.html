@@ -353,7 +353,7 @@ let opened=false;
    decoded before use. Desktop shows the portrait film whole, feathered over a blurred fill. */
 const N=CONFIG.frames.count,frames=new Array(N),loaded=new Uint8Array(N);let nLoaded=0;
 const cv=$('#bg'),ctx=cv.getContext('2d'),bl=$('#bgBlur'),bctx=bl.getContext('2d');
-let cur=0,target=0,drawnAt=-1,wide=false,W=0,H=0,stableH=innerHeight,raf=0,lastT=0;
+let cur=0,mid=0,target=0,drawnAt=-1,wide=false,W=0,H=0,stableH=innerHeight,raf=0,lastT=0;
 const src=i=>CONFIG.frames.path+String(i+1).padStart(3,'0')+'.'+CONFIG.frames.ext;
 function loadOrder(){const seen=new Uint8Array(N),out=[0,N-1];seen[0]=seen[N-1]=1;
   for(let st=64;st>=1;st>>=1)for(let i=0;i<N;i+=st)if(!seen[i]){seen[i]=1;out.push(i);}return out;}
@@ -380,8 +380,8 @@ function draw(){const f=Math.max(0,Math.min(N-1,cur)),a=Math.floor(f),t=f-a;
   drawnAt=f;}
 function progress(){const m=document.documentElement.scrollHeight-stableH;return m>0?Math.min(1,Math.max(0,scrollY/m)):0}
 function tick(t){raf=0;const dt=lastT?Math.min(100,t-lastT):16;lastT=t;target=progress()*(N-1);
-  cur=reduce?target:cur+(target-cur)*(1-Math.exp(-dt/90)); /* ~90 ms glide, frame-rate independent */
-  if(Math.abs(target-cur)<.002)cur=target;
+  if(reduce){mid=cur=target;}else{const k=1-Math.exp(-dt/140);mid+=(target-mid)*k;cur+=(mid-cur)*k;} /* two-stage glide: eases in and out, frame-rate independent */
+  if(Math.abs(target-cur)<.002&&Math.abs(target-mid)<.002)mid=cur=target;
   if(Math.abs(cur-drawnAt)>.001)draw();
   if(cur!==target){raf=requestAnimationFrame(tick);}else lastT=0;}
 function kick(){if(!raf)raf=requestAnimationFrame(tick);}
