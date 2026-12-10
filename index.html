@@ -33,6 +33,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .hero .welcome,#landing .welcome,.fin .welcome,#events>.col>.welcome{color:#fff6ee}
 .scrim{position:relative;padding:14px 26px;border-radius:40px;background:radial-gradient(ellipse at center,rgba(12,4,16,.62) 0%,rgba(12,4,16,.4) 55%,transparent 75%)}
 .names{font-size:clamp(60px,17.5vw,108px);line-height:1.1}
+.crossorn{display:block;margin:0 auto 6px;max-width:80vw;height:auto;filter:drop-shadow(0 2px 8px rgba(8,2,10,.9))}
 #landing .names,.hero .names{color:#fffaf2;text-shadow:0 0 2px rgba(8,2,10,.9),0 3px 18px rgba(8,2,10,.95),0 0 46px rgba(8,2,10,.75),0 0 26px rgba(240,210,150,.35)}
 #landing .names .amp,.hero .names .amp{font-size:.55em;color:#f2d79a;margin:0 .1em}
 #landing .scrim:first-child{padding:18px 10px 22px;background:radial-gradient(ellipse at center,rgba(10,3,14,.7) 0%,rgba(10,3,14,.45) 50%,transparent 74%)}
@@ -99,6 +100,13 @@ body.opened .h-a1{transition-delay:.7s}body.opened .h-a2{transition-delay:1s}bod
 </style>
 <section class="hero" id="hero">
   <div class="h-anim h-a1 scrim">
+    <svg class="crossorn" viewBox="0 0 300 40" width="270" height="36" fill="none" stroke="#e3c587" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 22H96"/><path d="M292 22H204"/>
+      <g id="sprig"><path d="M96 22c10-1 22 0 34 6"/><path d="M100 22c4-9 14-12 24-9-4 8-14 11-24 9z"/><path d="M110 23c7-5 16-5 22 0-7 5-16 5-22 0z"/></g>
+      <use href="#sprig" transform="translate(300 0) scale(-1 1)"/>
+      <circle cx="137" cy="26" r="1.6" fill="#e3c587" stroke="none"/><circle cx="163" cy="26" r="1.6" fill="#e3c587" stroke="none"/>
+      <path d="M150 6v32M141 16h18" stroke-width="2"/>
+    </svg>
     <p class="welcome" style="margin:4px 0 0">Two hearts, one promise, under God's gentle light.</p></div>
   <h2 class="script names h-anim h-a2">Aswin<span class="amp">&amp;</span>Gladis</h2>
   <div class="h-anim h-a3 scrim" style="padding:22px 34px"><div class="caps" style="margin-bottom:8px">Saturday</div><div class="hdate">09 · 01 · 2027</div>
