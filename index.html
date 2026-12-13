@@ -301,9 +301,6 @@ textarea{min-height:96px;resize:vertical}
 </div></div></section>
 
 <style>
-.apps{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
-.apps a{flex:0 1 auto;padding:9px 14px;border:1px solid var(--gold-line);font-family:var(--caps);font-size:10px;letter-spacing:.16em;color:var(--gold2);text-decoration:none;text-transform:uppercase}
-.apps a:hover{border-color:var(--gold)}
 #shareName{width:100%}
 </style>
 <section class="sec" id="share"><div class="col rv"><div class="card">
@@ -313,9 +310,6 @@ textarea{min-height:96px;resize:vertical}
   <div class="btns" style="justify-content:center;margin-top:18px">
     <button class="btn solid" type="button" id="shareBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="margin-right:8px"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Share</button>
     <button class="btn" type="button" id="copyBtn">Copy link</button>
-  </div>
-  <div class="apps">
-    <a id="sWa" target="_blank" rel="noopener">WhatsApp</a><a id="sTg" target="_blank" rel="noopener">Telegram</a><a id="sFb" target="_blank" rel="noopener">Facebook</a><a id="sX" target="_blank" rel="noopener">X</a><a id="sMail">Email</a><a id="sSms">SMS</a>
   </div>
   <p class="msg" id="shareStatus" role="status"></p>
 </div></div></section>
@@ -516,17 +510,9 @@ load();
  function intro(){var g=n.value.trim();return (g?'Dear '+g+', ':'')+'Aswin & Gladis warmly invite you to their wedding on Saturday, 9 January 2027, 10:30 AM at St. Joseph’s Church, Edappuzha. View the invitation:';}
  function msg(){return intro()+' '+link();}
  function say(m){st.textContent=m;clearTimeout(say.t);say.t=setTimeout(function(){st.textContent='';},4000);}
- function refresh(){var m=encodeURIComponent(msg()),l=encodeURIComponent(link());
-  document.getElementById('sWa').href='https://wa.me/?text='+m;
-  document.getElementById('sTg').href='https://t.me/share/url?url='+l+'&text='+encodeURIComponent(intro());
-  document.getElementById('sFb').href='https://www.facebook.com/sharer/sharer.php?u='+l;
-  document.getElementById('sX').href='https://twitter.com/intent/tweet?text='+m;
-  document.getElementById('sMail').href='mailto:?subject='+encodeURIComponent('Wedding Invitation · Aswin & Gladis')+'&body='+m;
-  document.getElementById('sSms').href='sms:?&body='+m;}
- n.addEventListener('input',refresh);refresh();
  document.getElementById('shareBtn').addEventListener('click',function(){
   if(navigator.share){navigator.share({title:'Aswin & Gladis · Wedding Invitation',text:intro(),url:link()}).catch(function(){});}
-  else window.open(document.getElementById('sWa').href,'_blank','noopener');});
+  else window.open('https://wa.me/?text='+encodeURIComponent(msg()),'_blank','noopener');});
  document.getElementById('copyBtn').addEventListener('click',function(){
   var l=link(),g=n.value.trim();
   function ok(){say(g?'Personalised link for '+g+' copied ✦':'Invitation link copied ✦');}
