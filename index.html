@@ -300,6 +300,17 @@ textarea{min-height:96px;resize:vertical}
   <button class="btn" type="button" id="more" style="width:100%;margin-top:10px;display:none">Load more</button>
 </div></div></section>
 
+<section class="sec" id="share"><div class="col rv"><div class="card">
+  <div class="caps">Spread the joy</div><h2 class="script title">Share Invitation</h2>
+  <p class="welcome" style="font-size:18px;max-width:340px;margin:0 auto 18px">Tap Share to open your phone’s share menu and send the link through any app. Add a guest name to personalise it.</p>
+  <label style="text-align:left">Guest name (optional)<input id="shareName" autocomplete="off" maxlength="60" placeholder="e.g. Priya Sharma"></label>
+  <div class="btns" style="justify-content:center;margin-top:18px">
+    <button class="btn solid" type="button" id="shareBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="margin-right:8px"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Share</button>
+    <button class="btn" type="button" id="copyBtn">Copy link</button>
+  </div>
+  <p class="msg" id="shareStatus" role="status"></p>
+</div></div></section>
+
 <!-- ========== FINALE ========== -->
 <style>
 .fin{min-height:90vh;display:grid;place-items:center;text-align:center;padding:12vh 20px 40px}
@@ -487,6 +498,21 @@ $('#wishForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target
   m.textContent='Sending…';send({type:'wish',name,message}).then(()=>{wishes.unshift({name,message});if(!CONFIG.sheetUrl)store.add({name,message});render();f.reset();m.textContent='Thank you for your blessing!';}).catch(()=>m.textContent='Could not send, please try again.');});
 load();
 }
+</script>
+<script>
+(function(){
+ var n=document.getElementById('shareName'),st=document.getElementById('shareStatus');
+ function url(){return location.origin+location.pathname;}
+ function text(){var g=(n.value||'').trim();return (g?'Dear '+g+', we':'We')+' joyfully invite you to the wedding of Aswin & Gladis on 9 January 2027 at St. Joseph’s Church, Edappuzha.';}
+ function say(m){st.textContent=m;clearTimeout(say.t);say.t=setTimeout(function(){st.textContent='';},3500);}
+ function copy(){var t=text()+' '+url();
+  if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t);
+  return new Promise(function(ok,no){try{var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();document.execCommand('copy')?ok():no();a.remove();}catch(e){no(e);}});}
+ document.getElementById('copyBtn').addEventListener('click',function(){copy().then(function(){say('Link copied');},function(){say('Could not copy. Please copy the address bar link.');});});
+ document.getElementById('shareBtn').addEventListener('click',function(){
+  if(navigator.share){navigator.share({title:'Aswin & Gladis | Wedding Invitation',text:text(),url:url()}).catch(function(){});}
+  else copy().then(function(){say('Link copied. Paste it in any app to share.');},function(){say('Sharing is not supported on this device.');});});
+})();
 </script>
 <script>
 /* Auto scroll (like the reference): starts 3s after Open, glides slowly, rests at each section,
