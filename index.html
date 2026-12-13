@@ -300,6 +300,12 @@ textarea{min-height:96px;resize:vertical}
   <button class="btn" type="button" id="more" style="width:100%;margin-top:10px;display:none">Load more</button>
 </div></div></section>
 
+<style>
+.apps{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+.apps a{flex:0 1 auto;padding:9px 14px;border:1px solid var(--gold-line);font-family:var(--caps);font-size:10px;letter-spacing:.16em;color:var(--gold2);text-decoration:none;text-transform:uppercase}
+.apps a:hover{border-color:var(--gold)}
+#shareName{width:100%}
+</style>
 <section class="sec" id="share"><div class="col rv"><div class="card">
   <div class="caps">Spread the joy</div><h2 class="script title">Share Invitation</h2>
   <p class="welcome" style="font-size:18px;max-width:340px;margin:0 auto 18px">Tap Share to open your phone’s share menu and send the link through any app. Add a guest name to personalise it.</p>
@@ -307,6 +313,9 @@ textarea{min-height:96px;resize:vertical}
   <div class="btns" style="justify-content:center;margin-top:18px">
     <button class="btn solid" type="button" id="shareBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="margin-right:8px"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Share</button>
     <button class="btn" type="button" id="copyBtn">Copy link</button>
+  </div>
+  <div class="apps">
+    <a id="sWa" target="_blank" rel="noopener">WhatsApp</a><a id="sTg" target="_blank" rel="noopener">Telegram</a><a id="sFb" target="_blank" rel="noopener">Facebook</a><a id="sX" target="_blank" rel="noopener">X</a><a id="sMail">Email</a><a id="sSms">SMS</a>
   </div>
   <p class="msg" id="shareStatus" role="status"></p>
 </div></div></section>
@@ -502,16 +511,35 @@ load();
 <script>
 (function(){
  var n=document.getElementById('shareName'),st=document.getElementById('shareStatus');
- function url(){return location.origin+location.pathname;}
- function text(){var g=(n.value||'').trim();return (g?'Dear '+g+', we':'We')+' joyfully invite you to the wedding of Aswin & Gladis on 9 January 2027 at St. Joseph’s Church, Edappuzha.';}
- function say(m){st.textContent=m;clearTimeout(say.t);say.t=setTimeout(function(){st.textContent='';},3500);}
- function copy(){var t=text()+' '+url();
-  if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t);
-  return new Promise(function(ok,no){try{var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();document.execCommand('copy')?ok():no();a.remove();}catch(e){no(e);}});}
- document.getElementById('copyBtn').addEventListener('click',function(){copy().then(function(){say('Link copied');},function(){say('Could not copy. Please copy the address bar link.');});});
+ function base(){return location.origin+location.pathname;}
+ function link(){var g=n.value.trim();return g?base()+'?guest='+encodeURIComponent(g):base();}
+ function intro(){var g=n.value.trim();return (g?'Dear '+g+', ':'')+'Aswin & Gladis warmly invite you to their wedding on Saturday, 9 January 2027, 10:30 AM at St. Joseph’s Church, Edappuzha. View the invitation:';}
+ function msg(){return intro()+' '+link();}
+ function say(m){st.textContent=m;clearTimeout(say.t);say.t=setTimeout(function(){st.textContent='';},4000);}
+ function refresh(){var m=encodeURIComponent(msg()),l=encodeURIComponent(link());
+  document.getElementById('sWa').href='https://wa.me/?text='+m;
+  document.getElementById('sTg').href='https://t.me/share/url?url='+l+'&text='+encodeURIComponent(intro());
+  document.getElementById('sFb').href='https://www.facebook.com/sharer/sharer.php?u='+l;
+  document.getElementById('sX').href='https://twitter.com/intent/tweet?text='+m;
+  document.getElementById('sMail').href='mailto:?subject='+encodeURIComponent('Wedding Invitation · Aswin & Gladis')+'&body='+m;
+  document.getElementById('sSms').href='sms:?&body='+m;}
+ n.addEventListener('input',refresh);refresh();
  document.getElementById('shareBtn').addEventListener('click',function(){
-  if(navigator.share){navigator.share({title:'Aswin & Gladis | Wedding Invitation',text:text(),url:url()}).catch(function(){});}
-  else copy().then(function(){say('Link copied. Paste it in any app to share.');},function(){say('Sharing is not supported on this device.');});});
+  if(navigator.share){navigator.share({title:'Aswin & Gladis · Wedding Invitation',text:intro(),url:link()}).catch(function(){});}
+  else window.open(document.getElementById('sWa').href,'_blank','noopener');});
+ document.getElementById('copyBtn').addEventListener('click',function(){
+  var l=link(),g=n.value.trim();
+  function ok(){say(g?'Personalised link for '+g+' copied ✦':'Invitation link copied ✦');}
+  function fb(){try{var a=document.createElement('textarea');a.value=l;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();var r=document.execCommand('copy');a.remove();r?ok():say(l);}catch(e){say(l);}}
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(l).then(ok,fb);else fb();});
+})();
+/* Personalised greeting: ?guest=Name */
+(function(){
+ var g='';try{g=(new URLSearchParams(location.search).get('guest')||'').trim().slice(0,60);}catch(e){}
+ if(!g)return;
+ var w=document.querySelector('#landing .scrim:last-child .welcome');if(w)w.textContent='Dear '+g+', you are lovingly invited';
+ var h=document.querySelector('#hero .welcome');if(h)h.textContent='Dear '+g+', you are invited';
+ document.title='Dear '+g+' · '+document.title;
 })();
 </script>
 <script>
