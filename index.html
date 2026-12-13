@@ -488,5 +488,36 @@ $('#wishForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target
 load();
 }
 </script>
+<script>
+/* Auto scroll (like the reference): starts 3s after Open, glides slowly, rests at each section,
+   stops at RSVP; any touch/wheel/key hands control to the guest, resumes after 10s idle. */
+(function(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ var SPEED=45,PAUSE=2600,IDLE=10000,DELAY=3000,RETRY=2000;
+ var running=false,done=false,armed=false,raf=0,last=0,acc=0,pauseUntil=0,startT=0,idleT=0,rested=new Set();
+ var secs=['verse','countdown','families','events','rsvp'].map(function(i){return document.getElementById(i)}).filter(Boolean);
+ function topOf(el){return el.getBoundingClientRect().top+scrollY;}
+ function stopY(){var r=document.getElementById('rsvp');var max=document.documentElement.scrollHeight-innerHeight;return r&&r.offsetParent?Math.min(Math.max(topOf(r)-60,0),max):max;}
+ function blocked(){var a=document.activeElement;return !!(a&&a.matches&&a.matches('input,select,textarea'))||document.body.classList.contains('locked');}
+ function step(t){
+  if(!running)return; if(!last)last=t; var dt=Math.min(100,t-last); last=t;
+  if(t<pauseUntil){raf=requestAnimationFrame(step);return;}
+  var pos=scrollY,end=stopY();
+  if(pos>=end-1){done=true;stop();return;}
+  acc+=SPEED*dt/1000; var mv=Math.floor(acc);
+  if(mv>=1){acc-=mv; var y=Math.min(end,pos+mv),hit=null;
+   for(var i=0;i<secs.length;i++){var el=secs[i];if(rested.has(el)||!el.offsetParent)continue;var top=topOf(el)-Math.round(innerHeight*.12);if(top>pos&&top<=y){hit=el;y=top;break;}}
+   scrollTo(0,y); if(hit){rested.add(hit);pauseUntil=t+PAUSE;}}
+  raf=requestAnimationFrame(step);
+ }
+ function start(){if(done||running)return; if(blocked()){clearTimeout(startT);startT=setTimeout(start,RETRY);return;}
+  running=true;last=0;acc=0;raf=requestAnimationFrame(step);}
+ function stop(){clearTimeout(startT);if(!running)return;running=false;cancelAnimationFrame(raf);}
+ function took(){stop();clearTimeout(idleT);if(!done)idleT=setTimeout(start,IDLE);}
+ function arm(){if(armed)return;armed=true;['touchstart','touchmove','wheel','mousedown','keydown'].forEach(function(ev){addEventListener(ev,took,{passive:true});});startT=setTimeout(start,DELAY);}
+ if(document.body.classList.contains('opened'))arm();
+ else new MutationObserver(function(m,o){if(document.body.classList.contains('opened')){o.disconnect();arm();}}).observe(document.body,{attributes:true,attributeFilter:['class']});
+})();
+</script>
 </body>
 </html>
