@@ -519,7 +519,7 @@ load();
  var n=document.getElementById('shareName'),st=document.getElementById('shareStatus');
  function base(){return location.origin+location.pathname.replace(/index\.html$/,'');}
  function link(){var g=n.value.trim();return g?base()+'?guest='+encodeURIComponent(g):base();}
- function msg(){var g=n.value.trim();return (g?'Dear '+g+',\n\n':'')+'We warmly invite you to join us as we celebrate our wedding on Saturday, 9 January 2027, at 10:30 AM at St. Joseph’s Church, Edappuzha.\n\n\uD83D\uDC8C View the invitation:\n'+link()+'\n\nPlease keep us in your prayers and bless us as we begin this beautiful new journey together\u2764\uFE0F.';}
+ function msg(){var g=n.value.trim();return (g?'Dear '+g+',\n\n':'')+'We warmly invite you to join us as we celebrate our wedding on Saturday, 9 January 2027, at 10:30 AM at St. Joseph’s Church, Edappuzha.\n\n\uD83D\uDC8C View the invitation: '+link()+'\n\nPlease keep us in your prayers and bless us as we begin this beautiful new journey together. \u2764\uFE0F\n\nWith love,\nAswin & Gladis';}
  function say(m){st.textContent=m;clearTimeout(say.t);say.t=setTimeout(function(){st.textContent='';},4000);}
  document.getElementById('shareBtn').addEventListener('click',function(){
   if(navigator.share){navigator.share({title:'Aswin & Gladis · Wedding Invitation',text:msg()}).catch(function(){});}
