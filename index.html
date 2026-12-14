@@ -490,10 +490,22 @@ $('#rsvpForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target
   const data={type:'rsvp',name:el.name.value.trim(),attending:el.attending.value,guests:el.guests.value,phone:el.phone.value.trim()};
   m.textContent='Sending…';send(data).then(()=>{m.textContent=data.attending==='Yes'?'Thank you! We can’t wait to celebrate with you.':'Thank you for letting us know. You will be in our prayers.';f.reset();}).catch(()=>m.textContent='Could not send, please try again.');});
 
-let wishes=[],shown=4;const list=$('#wishList'),more=$('#more');
-function render(){list.innerHTML=wishes.length?wishes.slice(0,shown).map(w=>`<div class="wish"><p>“${esc(w.message)}”</p><b>${esc(w.name)}</b></div>`).join(''):'<p class="muted" style="font-style:italic">Be the first to leave a blessing.</p>';
-  more.style.display=wishes.length>shown?'':'none';}
-more.addEventListener('click',()=>{shown+=4;render();});
+let wishes=[],page=0,rot=null,paused=false;const list=$('#wishList'),more=$('#more');more.style.display='none';
+const PER=3,ROTATE_MIN=6,EVERY=5000;
+const wHtml=w=>`<div class="wish"><p>“${esc(w.message)}”</p><b>${esc(w.name)}</b></div>`;
+function pageItems(p){const n=Math.ceil(wishes.length/PER),i=((p%n)+n)%n;return wishes.slice(i*PER,i*PER+PER);}
+function render(){clearInterval(rot);list.style.minHeight='';list.style.transition='';list.style.opacity='';
+  if(!wishes.length){list.innerHTML='<p class="muted" style="font-style:italic">Be the first to leave a blessing.</p>';return;}
+  if(wishes.length<ROTATE_MIN){list.innerHTML=wishes.map(wHtml).join('');return;}
+  /* 6+ wishes: show 3 at a time and rotate gently, keeping the card height steady */
+  const n=Math.ceil(wishes.length/PER);let mh=0;
+  for(let i=0;i<n;i++){list.innerHTML=pageItems(i).map(wHtml).join('');mh=Math.max(mh,list.offsetHeight);}
+  list.style.minHeight=mh+'px';page=0;list.innerHTML=pageItems(0).map(wHtml).join('');list.style.transition='opacity .6s ease';
+  const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  ['mouseenter','touchstart','focusin'].forEach(ev=>list.addEventListener(ev,()=>{paused=true;}));
+  ['mouseleave','touchend','focusout'].forEach(ev=>list.addEventListener(ev,()=>{paused=false;}));
+  rot=setInterval(()=>{if(paused||document.hidden)return;
+    list.style.opacity=0;setTimeout(()=>{page++;list.innerHTML=pageItems(page).map(wHtml).join('');list.style.opacity=1;},reduce?0:600);},EVERY);}
 function load(){if(CONFIG.sheetUrl){fetch(CONFIG.sheetUrl+'?action=wishes').then(r=>r.json()).then(j=>{wishes=(j.wishes||[]).map(w=>({name:String(w.name||''),message:String(w.message||'')}));render();}).catch(()=>{wishes=store.get();render();});}
   else{wishes=store.get();render();}}
 $('#wishForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target,el=f.elements,m=$('#wStatus');const name=el.name.value.trim(),message=el.message.value.trim();
